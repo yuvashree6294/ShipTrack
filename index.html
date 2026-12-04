@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipTrack | Shipment Tracking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ShipTrack</h2>
+
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <h1>Track Your Shipment</h1>
+
+        <p>Stay updated. Track your goods. Deliver with confidence.</p>
+
+        <div class="tracking-box">
+
+            <input type="text" id="shipment_id"
+            placeholder="Enter your Shipment ID">
+
+            <button onclick="trackShipment()">Track Now</button>
+
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>About ShipTrack</h2>
+
+        <p>
+            ShipTrack is a shipment management platform that helps users
+            monitor the movement of goods from sender to receiver.
+            It provides shipment details, delivery status and tracking
+            information in one place.
+        </p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 ShipTrack. All Rights Reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipTrack | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ShipTrack Admin</h2>
+
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/admin">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Admin Dashboard</h1>
+        <p>Manage and monitor all your shipments in one place.</p>
+    </section>
+
+    <section class="about">
+        <h2>Shipment Management</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Shipments</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>In Transit</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>Delivered</h3>
+                <p>0</p>
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <button onclick="window.location.href='/add-shipment'">
+            Add New Shipment
+        </button>
+
+    </section>
+
+    <footer>
+        <p>© 2026 ShipTrack. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

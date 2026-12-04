@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7fb;
+    color: #222;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #102a43;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background-color: #dceeff;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #102a43;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.tracking-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tracking-box input {
+    width: 350px;
+    padding: 15px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.tracking-box button {
+    padding: 15px 25px;
+    background-color: #0879d1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tracking-box button:hover {
+    background-color: #065da3;
+}
+
+.about {
+    padding: 70px 15%;
+    text-align: center;
+}
+
+.about h2 {
+    color: #102a43;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.about p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #102a43;
+    color: white;
+}
