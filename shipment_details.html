@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipment Details | ShipTrack</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #102a43;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-heading h1 {
+            color: #102a43;
+        }
+
+        .back-button {
+            background: #0879c9;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .details-card h2 {
+            color: #0879c9;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .shipment-number {
+            color: #0879c9;
+            font-size: 23px;
+            margin-top: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .history-table th {
+            background: #eaf2f8;
+            color: #334155;
+        }
+
+        .empty-history {
+            color: #64748b;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 650px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-card {
+                padding: 18px;
+            }
+
+            .history-table {
+                min-width: 500px;
+            }
+
+            .history-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">ShipTrack</h2>
+
+        <div>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div>
+                <h1>Shipment Details</h1>
+
+                <p class="shipment-number">
+                    {{ shipment.shipment_id }}
+                </p>
+            </div>
+
+            <a href="/admin" class="back-button">
+                Back to Dashboard
+            </a>
+        </div>
+
+
+        <!-- CURRENT STATUS -->
+
+        <section class="details-card">
+
+            <h2>Current Shipment Status</h2>
+
+            <span class="status-badge">
+                {{ shipment.status }}
+            </span>
+
+        </section>
+
+
+        <!-- SENDER DETAILS -->
+
+        <section class="details-card">
+
+            <h2>Sender Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Sender Name</label>
+                    <p>{{ shipment.sender_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Sender Phone</label>
+                    <p>{{ shipment.sender_phone }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Sender Address</label>
+                    <p>{{ shipment.sender_address }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECEIVER DETAILS -->
+
+        <section class="details-card">
+
+            <h2>Receiver Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Receiver Name</label>
+                    <p>{{ shipment.receiver_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Receiver Phone</label>
+                    <p>{{ shipment.receiver_phone }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Receiver Address</label>
+                    <p>{{ shipment.receiver_address }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHIPMENT INFORMATION -->
+
+        <section class="details-card">
+
+            <h2>Shipment Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Goods Description</label>
+                    <p>{{ shipment.goods_description }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Weight</label>
+                    <p>{{ shipment.weight }} kg</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Shipment Date</label>
+                    <p>{{ shipment.shipment_date }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHIPMENT HISTORY -->
+
+        <section class="details-card">
+
+            <h2>Shipment Status History</h2>
+
+            <div class="history-container">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Status</th>
+                            <th>Updated Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ item.status }}</td>
+                            <td>{{ item.updated_at }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3" class="empty-history">
+                                No shipment history available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
